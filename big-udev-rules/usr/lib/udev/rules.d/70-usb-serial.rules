@@ -1,0 +1,12 @@
+# Serial ports of USB devices: Arduino and ESP32 boards, 3D printers, radios.
+# Without this only the uucp group could open them. Built-in serial ports
+# (ttyS) keep their group, and so do cellular modems, which ModemManager
+# drives: their own serial drivers, and the ACM ports of a device that also
+# offers MBIM.
+ACTION=="remove", GOTO="usb_serial_end"
+
+SUBSYSTEM=="tty", DRIVERS=="option|qcserial|qcaux|sierra|hso|ipw", GOTO="usb_serial_end"
+SUBSYSTEM=="tty", ENV{ID_USB_INTERFACES}=="*:020e??:*", GOTO="usb_serial_end"
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb", TAG+="uaccess"
+
+LABEL="usb_serial_end"

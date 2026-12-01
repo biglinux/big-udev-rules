@@ -1,10 +1,10 @@
-# Adafruit boards: their bootloaders and CircuitPython over USB and serial.
+# Adafruit boards: their bootloaders and CircuitPython over USB; their serial
+# ports are in 70-usb-serial.rules.
 # Keeps ModemManager off their serial ports, which it would otherwise probe as
 # modems.
 ACTION=="remove", GOTO="adafruit_boards_end"
 
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="239a", ENV{ID_MM_DEVICE_IGNORE}="1"
 SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="239a", TAG+="uaccess"
-SUBSYSTEM=="tty", ATTRS{idVendor}=="239a", TAG+="uaccess"
 
 LABEL="adafruit_boards_end"

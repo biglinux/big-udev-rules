@@ -3,7 +3,7 @@
 pkgname=big-udev-rules
 pkgver=$(date +%y.%m.%d)
 pkgrel=$(date +%H%M)
-pkgdesc="Give the logged-in user access to password keepers, AVR programmers and maker boards"
+pkgdesc="Give the logged-in user access to password keepers, AVR programmers, maker boards and USB serial ports"
 arch=('any')
 makedepends=('git')
 checkdepends=('systemd')
