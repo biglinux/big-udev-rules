@@ -1,0 +1,10 @@
+# Mooltipass password keepers (Mini and Mini BLE), over USB and hidraw; the
+# BLE model also presents its hidraw node over Bluetooth.
+ACTION=="remove", GOTO="mooltipass_end"
+
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="16d0", ATTR{idProduct}=="09a0", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1209", ATTR{idProduct}=="4321", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="16d0", ATTRS{idProduct}=="09a0", TAG+="uaccess"
+SUBSYSTEM=="hidraw", KERNELS=="*:1209:4321.*", TAG+="uaccess"
+
+LABEL="mooltipass_end"

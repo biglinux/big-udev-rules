@@ -1,0 +1,32 @@
+# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
+
+pkgname=big-udev-rules
+pkgver=$(date +%y.%m.%d)
+pkgrel=$(date +%H%M)
+pkgdesc="Give the logged-in user access to password keepers, AVR programmers and maker boards"
+arch=('any')
+makedepends=('git')
+checkdepends=('systemd')
+license=('GPL-3.0-or-later')
+url="https://github.com/biglinux/big-udev-rules"
+# The AUR packages these rules take over; their rules ask for groups that are
+# missing or deprecated, or open the devices to every account. systemd's
+# hardware wallet database covers KeepKey. trezor-udev is left alone: the
+# AUR's trezord daemon runs as its own account, which uaccess never reaches.
+_replaced=('keepkey-udev' 'mooltipass-udev' 'usbasp-udev' 'usbtinyisp-udev' 'avrisp-udev'
+           'crazyflie-udev' 'crazyradio-udev' 'adafruit-boards-udev')
+provides=("${_replaced[@]}")
+conflicts=("${_replaced[@]}")
+replaces=("${_replaced[@]}")
+# The build-package workflow exports the branch it builds (dev-* for testing).
+source=("git+${url}.git#branch=${BIGLINUX_GIT_BRANCH:-main}")
+md5sums=('SKIP')
+
+check() {
+    udevadm verify "${srcdir}/${pkgname}/big-udev-rules/usr/lib/udev/rules.d/"*.rules
+}
+
+package() {
+    install -Dm644 -t "${pkgdir}/usr/lib/udev/rules.d" \
+        "${srcdir}/${pkgname}/big-udev-rules/usr/lib/udev/rules.d/"*.rules
+}

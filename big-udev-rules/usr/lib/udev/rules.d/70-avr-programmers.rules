@@ -1,0 +1,9 @@
+# AVR programmers that avrdude drives over libusb: USBasp, USBtinyISP and
+# Atmel's AVRISP mkII.
+ACTION=="remove", GOTO="avr_programmers_end"
+
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="16c0", ATTR{idProduct}=="05dc", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1781", ATTR{idProduct}=="0c9f", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="03eb", ATTR{idProduct}=="2104", TAG+="uaccess"
+
+LABEL="avr_programmers_end"
