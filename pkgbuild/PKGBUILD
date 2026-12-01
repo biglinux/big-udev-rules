@@ -11,10 +11,9 @@ license=('GPL-3.0-or-later')
 url="https://github.com/biglinux/big-udev-rules"
 # The AUR packages these rules take over; their rules ask for groups that are
 # missing or deprecated, or open the devices to every account. systemd's
-# hardware wallet database covers KeepKey. trezor-udev is left alone: the
-# AUR's trezord daemon runs as its own account, which uaccess never reaches.
-_replaced=('keepkey-udev' 'mooltipass-udev' 'usbasp-udev' 'usbtinyisp-udev' 'avrisp-udev'
-           'crazyflie-udev' 'crazyradio-udev' 'adafruit-boards-udev')
+# hardware wallet database covers Trezor and KeepKey.
+_replaced=('trezor-udev' 'keepkey-udev' 'mooltipass-udev' 'usbasp-udev' 'usbtinyisp-udev'
+           'avrisp-udev' 'crazyflie-udev' 'crazyradio-udev' 'adafruit-boards-udev')
 provides=("${_replaced[@]}")
 conflicts=("${_replaced[@]}")
 replaces=("${_replaced[@]}")

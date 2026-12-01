@@ -17,13 +17,13 @@ world-writable mode is involved. The files are numbered below 73 because
 `73-seat-late.rules` turns the tag into an ACL, and every rule holds on every
 event except `remove`, as systemd 258 and later require.
 
-The package replaces the AUR packages `keepkey-udev`, `mooltipass-udev`,
-`usbasp-udev`, `usbtinyisp-udev`, `avrisp-udev`, `crazyflie-udev`,
-`crazyradio-udev` and `adafruit-boards-udev`. KeepKey needs no rule here:
-systemd's `70-hardware-wallets.hwdb` already gives it, Trezor, Ledger and
-BitBox to the logged-in user. `trezor-udev` is left alone: the AUR's trezord
-daemon runs as its own `trezord` account, and that package's rules hand the
-devices to its group, which `uaccess` never does.
+The package replaces the AUR packages `trezor-udev`, `keepkey-udev`,
+`mooltipass-udev`, `usbasp-udev`, `usbtinyisp-udev`, `avrisp-udev`,
+`crazyflie-udev`, `crazyradio-udev` and `adafruit-boards-udev`. Trezor and
+KeepKey need no rule here: systemd's `70-hardware-wallets.hwdb` already gives
+them, Ledger and BitBox to the logged-in user. The standalone trezord daemon
+from the AUR, which Trezor Suite no longer needs, ran as its own account
+through trezor-udev's group and loses that access.
 
 ## Check
 
